@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body { @apply bg-gray-50 text-gray-900 antialiased; }
+
+@layer components {
+  .card { @apply rounded-xl border border-gray-200 bg-white shadow-sm; }
+  .card-h { @apply flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3.5; }
+  .card-t { @apply text-sm font-semibold text-gray-900; }
+  .card-b { @apply p-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-secondary { @apply btn border border-gray-300 bg-white text-gray-800 hover:bg-gray-50; }
+  .btn-ghost { @apply btn text-gray-700 hover:bg-gray-100; }
+  .btn-danger { @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+  .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+  .input { @apply block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:bg-gray-100; }
+  .label { @apply mb-1 block text-xs font-medium text-gray-700; }
+  .hint { @apply mt-1 text-xs text-gray-500; }
+  .err { @apply mt-1 text-xs font-medium text-red-600; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply whitespace-nowrap border-b border-gray-200 bg-gray-50 px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-gray-500; }
+  .table td { @apply border-b border-gray-100 px-3 py-2.5 align-top; }
+  .table tbody tr:hover { @apply bg-gray-50/70; }
+  .badge { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium; }
+  .h1 { @apply text-xl font-semibold tracking-tight text-gray-900; }
+  .muted { @apply text-sm text-gray-500; }
+  .dl { @apply grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3; }
+  .dl dt { @apply text-xs text-gray-500; }
+  .dl dd { @apply text-sm font-medium text-gray-900; }
+}

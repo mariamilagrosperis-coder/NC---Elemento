@@ -1,0 +1,21 @@
+# Entorno local o servidor propio: PostgreSQL + aplicación + worker del scheduler.
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_DB: elemento_nc, POSTGRES_USER: elemento, POSTGRES_PASSWORD: cambiar-esta-clave }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+  app:
+    build: .
+    env_file: .env
+    environment: { DATABASE_URL: postgres://elemento:cambiar-esta-clave@db:5432/elemento_nc }
+    ports: ["3000:3000"]
+    volumes: [storage:/app/storage]
+    depends_on: [db]
+  worker:
+    build: .
+    env_file: .env
+    environment: { DATABASE_URL: postgres://elemento:cambiar-esta-clave@db:5432/elemento_nc }
+    command: ["npm", "run", "worker"]
+    depends_on: [db]
+volumes: { pgdata: {}, storage: {} }
